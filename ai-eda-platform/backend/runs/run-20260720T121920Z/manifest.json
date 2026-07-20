@@ -1,0 +1,50 @@
+{
+  "run_id": "run-20260720T121920Z",
+  "rtl_hash": "92ddb99bfa5b4d3c9947708717c0010a4a6c879826efea262181fba351f94bfb",
+  "stages": [
+    {
+      "stage_name": "synthesis",
+      "tool_version": "yosys",
+      "parameters": {
+        "top": "counter"
+      },
+      "artifact_paths": {
+        "script": "synthesis/synthesis.ys",
+        "netlist": "synthesis/synthesis_netlist.v"
+      },
+      "started_at": "2026-07-20T12:19:20+00:00",
+      "completed_at": "2026-07-20T12:19:20+00:00",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "metrics": {}
+    },
+    {
+      "stage_name": "abc",
+      "tool_version": "abc",
+      "parameters": {
+        "top": "counter"
+      },
+      "artifact_paths": {
+        "input_netlist": "synthesis/synthesis_netlist.v",
+        "output_netlist": "abc/abc_netlist.v"
+      },
+      "started_at": "2026-07-20T12:19:20+00:00",
+      "completed_at": "2026-07-20T12:19:20+00:00",
+      "stdout": "======== ABC command line \"read_verilog /home/pranav/Desktop/Projects/ai-eda-platform/backend/runs/run-20260720T121920Z/synthesis/synthesis_netlist.v; write_verilog /home/pranav/Desktop/Projects/ai-eda-platform/backend/runs/run-20260720T121920Z/abc/abc_netlist.v; quit\"\n/home/pranav/Desktop/Projects/ai-eda-platform/backend/runs/run-20260720T121920Z/synthesis/synthesis_netlist.v (line 3): Cannot read \"module\" directive.\nReading network from file has failed.\n",
+      "stderr": "",
+      "exit_code": 0,
+      "metrics": {}
+    }
+  ],
+  "tool_versions": {
+    "yosys": "yosys",
+    "abc": "abc"
+  },
+  "parameters": {
+    "top": "counter"
+  },
+  "started_at": "2026-07-20T12:19:20+00:00",
+  "completed_at": "2026-07-20T12:19:20+00:00",
+  "metrics": {}
+}

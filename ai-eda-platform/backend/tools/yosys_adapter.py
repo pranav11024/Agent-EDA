@@ -1,18 +1,18 @@
 from __future__ import annotations
 
 import subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Sequence
+from typing import Any, Dict, Sequence, Tuple
 
 from backend.state.logging import RunLogger
-from backend.state.manifest import RunManifest, StageManifest, run_root_path
-from backend.tools.base import ToolFailure, ToolRunner, ToolResult, Success, Timeout, ConfigError
+from backend.state.manifest import StageManifest, run_root_path
+from backend.tools.base import ToolRunner, ToolResult
 from backend.tools.registry import register_tool_adapter_for
 
 
 def _now_iso() -> str:
-    return datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 @register_tool_adapter_for("synthesis")
@@ -27,21 +27,30 @@ class YosysAdapter(ToolRunner):
     def run_synthesis_stage(
         self,
         run_id: str,
-        rtl_hash: str,
-        script_contents: str,
+        rtl_file: Path,
+        top_module: str,
         parameters: Dict[str, Any],
         tool_version: str,
         timeout: float,
-    ) -> ToolResult:
+    ) -> Tuple[ToolResult, StageManifest]:
         run_root = run_root_path(self.runs_dir, run_id)
         stage_name = "synthesis"
         stage_dir = run_root / stage_name
         stage_dir.mkdir(parents=True, exist_ok=True)
 
+        netlist_path = stage_dir / "synthesis_netlist.v"
         script_path = stage_dir / "synthesis.ys"
+        script_contents = (
+            f"read_verilog {rtl_file}\n"
+            f"hierarchy -top {top_module}\n"
+            "proc\n"
+            "flatten\n"
+            "check\n"
+            f"write_verilog {netlist_path}\n"
+        )
         script_path.write_text(script_contents, encoding="utf-8")
 
-        command = [str(self.yosys_path), "-q", "-f", "ys", str(script_path)]
+        command = [str(self.yosys_path), "-q", "-s", str(script_path)]
         logger = RunLogger(run_root, run_id, stage_name)
         logger.log("Starting Yosys synthesis stage", extra={"command": command, "parameters": parameters})
 
@@ -60,6 +69,7 @@ class YosysAdapter(ToolRunner):
             parameters=parameters,
             artifact_paths={
                 "script": str(script_path.relative_to(run_root)),
+                "netlist": str(netlist_path.relative_to(run_root)),
             },
             started_at=started_at,
             completed_at=completed_at,
@@ -68,16 +78,4 @@ class YosysAdapter(ToolRunner):
             exit_code=result.exit_code,
             metrics={},
         )
-
-        manifest = RunManifest(
-            run_id=run_id,
-            rtl_hash=rtl_hash,
-            stages=[stage_manifest],
-            tool_versions={stage_name: tool_version},
-            parameters=parameters,
-            started_at=None,
-            completed_at=None,
-            metrics={},
-        )
-        manifest.save(run_root)
-        return result
+        return result, stage_manifest
