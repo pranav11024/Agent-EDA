@@ -4,6 +4,7 @@ tools:
   openroad: /home/pranav/Desktop/Projects/OpenROAD/build/bin/openroad
   sta: /home/pranav/Desktop/Projects/OpenSTA/build/sta
   klayout: ""
+runs_dir: runs
 llm:
   provider: openrouter
   api_key_env: OPENROUTER_API_KEY

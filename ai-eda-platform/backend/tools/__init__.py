@@ -5,6 +5,7 @@ from .registry import (
     register_tool_adapter_for,
     registered_tool_stages,
 )
+from .yosys_adapter import YosysAdapter
 
 __all__ = [
     "ToolResult",
@@ -17,4 +18,5 @@ __all__ = [
     "register_tool_adapter_for",
     "get_tool_adapter",
     "registered_tool_stages",
+    "YosysAdapter",
 ]

@@ -54,7 +54,7 @@ class ToolRunnerBaseTests(unittest.TestCase):
         self.assertEqual(result.artifacts, [])
 
     def test_registry_registration_and_retrieval(self):
-        stage_name = "synthesis"
+        stage_name = "synthesis-test"
 
         class RegistryRunner(ToolRunner):
             def run(self, command, workdir, timeout):
