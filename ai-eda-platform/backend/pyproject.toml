@@ -1,0 +1,16 @@
+[project]
+name = "ai-eda-platform-backend"
+version = "0.1.0"
+description = "AI-native EDA orchestration backend for Yosys→ABC→OpenROAD→OpenSTA→KLayout."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic",
+  "httpx",
+  "pyyaml",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"

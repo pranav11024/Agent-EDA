@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  This is a chat-first, AI-native EDA orchestration platform wrapping a canonical flow:
+  Yosys -> ABC -> OpenROAD -> OpenSTA -> KLayout.
+  The backend is Python + FastAPI. LLM calls must go through an OpenRouter-backed provider
+  abstraction only; there is no local model inference and no distributed infra. This is a
+  single local service using an in-process message bus and SQLite for state.
+  GUI work does not start until Prompt 13.
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

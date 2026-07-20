@@ -1,0 +1,10 @@
+tools:
+  yosys: /home/pranav/Desktop/Projects/yosys/build/yosys
+  abc: /home/pranav/Desktop/Projects/abc/abc
+  openroad: /home/pranav/Desktop/Projects/OpenROAD/build/bin/openroad
+  sta: /home/pranav/Desktop/Projects/OpenSTA/build/sta
+  klayout: ""
+llm:
+  provider: openrouter
+  api_key_env: OPENROUTER_API_KEY
+  model: ""
