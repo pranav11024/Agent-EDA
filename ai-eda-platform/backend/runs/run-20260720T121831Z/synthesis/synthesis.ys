@@ -1,6 +1,0 @@
-read_verilog /home/pranav/Desktop/Projects/ai-eda-platform/backend/tests/fixtures/sample_rtl/counter.v
-hierarchy -top counter
-proc
-flatten
-check
-write_verilog /home/pranav/Desktop/Projects/ai-eda-platform/backend/runs/run-20260720T121831Z/synthesis/synthesis_netlist.v

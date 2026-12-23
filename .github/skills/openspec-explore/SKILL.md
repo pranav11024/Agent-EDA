@@ -238,9 +238,9 @@ You: That changes everything.
      • Single user
 
                   SQLite          Postgres
-     Deployment   embedded ✓      needs server ✗
-     Offline      yes ✓           no ✗
-     Single file  yes ✓           no ✗
+     Deployment   embedded       needs server 
+     Offline      yes            no 
+     Single file  yes            no 
 
      SQLite. Not even close.
 
